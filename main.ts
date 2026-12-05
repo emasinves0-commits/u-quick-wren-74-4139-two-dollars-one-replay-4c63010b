@@ -15,19 +15,19 @@
 // about 74%). Round-trip curve fees alone are 2.5%, so small quick trades
 // bleed. The bot therefore refuses to bet big early:
 //
-//   1. Probe. A small 0.05 SOL buy on young coins whose last 60 slots
+//   1. Probe. A small 0.08 SOL buy on young coins whose last 60 slots
 //      show broad, rising buy flow (net inflow, several distinct buyers,
 //      price near its window high, creator still holding). Probes are
 //      cheap options plus guardrail breadth.
 //   2. Scale. Only held coins earn more capital, and only as the curve
-//      proves itself: each real-reserve milestone crossed (15 / 25 / 40 /
+//      proves itself: each real-reserve milestone crossed (8 / 15 / 25 / 40 /
 //      60 SOL) while the price holds at or above the average entry and
 //      flow has not collapsed unlocks one more tranche, sized at the 1%
 //      order cap and bounded by a per-coin share of current equity, so
 //      winners compound and losers stay small.
-//   3. Bank and trail. The first time the price is up 40% over the
-//      average entry, 75% is sold (dev-window coins peak at a median
-//      +40% and then die, so the peak is banked); the remainder trails
+//   3. Bank and trail. The first time the price is up 30% over the
+//      average entry, 60% is sold (dev-window coins peak at a median
+//      +40% and then die, so the peak is banked early); the remainder trails
 //      30% below its peak price for the rare runner that completes. A
 //      hard stop, a creator-sell exit, a flow-collapse exit, a stall
 //      exit and a max-hold exit bound the downside. Exits key on price
@@ -110,8 +110,8 @@ export const DEFAULT_PARAMS: Params = {
   probeMaxReserveSol: 8,
   probeMinAge: 20,
   flowWindow: 60,
-  probeMinNetSol: 1.2,
-  probeMinBuyers: 5,
+  probeMinNetSol: 2.0,
+  probeMinBuyers: 6,
   probeMaxTopShare: 0.6,
   probeMinPriceUp: 0.02,
   probeNearHigh: 0.9,
@@ -125,7 +125,7 @@ export const DEFAULT_PARAMS: Params = {
   scaleSlipBps: 600,
   minTrancheSol: 0.02,
   stopLoss: 0.25,
-  bankAt: 0.35,
+  bankAt: 0.3,
   bankFrac: 0.6,
   trailGap: 0.3,
   trailArm: 0.4,
