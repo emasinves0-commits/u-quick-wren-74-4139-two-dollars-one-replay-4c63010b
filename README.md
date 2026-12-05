@@ -27,7 +27,7 @@ so small quick trades bleed. Ladderline therefore refuses to bet big early:
    tranche at the 1% order cap, bounded by a per-coin share of equity.
    Winners compound; losers stay small. A tranche counts only when it
    fills — refusals retry.
-3. **Bank and trail.** The first time the price is up 35% over the average
+3. **Bank and trail.** The first time the price is up 30% over the average
    entry, 60% is sold (dev coins peak at a median +40% and then die); the
    remainder trails 30% below its peak price for the rare completer.
    Exits key on price versus average entry, never on liquidation value,
